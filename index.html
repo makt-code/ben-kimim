@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Ben kimim</title>
+<meta name="description" content="Telefonu alnına koy, arkadaşların anlatsın: aşağı eğ doğru, yukarı kaldır pas.">
+<meta name="theme-color" content="#e2342d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ben Kimim"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e2342d;--deep:#a81a22;--card:#ffd23f;--ink:#2b0a10;--pale:#fff1ec;--ok:#0b8a48;--pas:#d81f2a;--play:#1d4ed8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:#fff;color-scheme:light;font:500 16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button{font:700 16px/1.2 Rubik,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;color:var(--ink);background:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#menu,#res{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+#menu{min-height:100%;max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#menu>svg{display:block;width:100%;max-height:44vh}
+.panel{padding:18px 20px 28px;display:grid;gap:16px;align-content:center}
+h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
+.how{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px}
+.how b{font-weight:900;color:var(--card)}
+#cats{display:flex;flex-wrap:wrap;gap:8px}
+#cats button{background:var(--deep);color:#fff;font-weight:500;padding:8px 14px}
+#cats button[aria-pressed=true]{background:var(--pale);color:var(--ink);font-weight:700}
+#go{background:var(--card);font-size:24px;font-weight:900;min-height:64px;border-radius:16px}
+.note{background:var(--deep);border-radius:12px;padding:12px 14px;font-size:15px;display:grid;gap:10px;justify-items:start}
+.sync{display:flex;align-items:center;gap:12px;font-size:14px}
+.sync span{flex:1}.sync button{background:none;color:#fff;text-decoration:underline;font-size:14px;padding:10px 0}
+@media(min-width:760px){#menu{grid-template-columns:1fr 1fr;align-items:end;align-content:center}#menu>svg{max-height:80vh}}
+@media(orientation:landscape) and (max-height:520px){#menu{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:end;align-content:center}#menu>svg{max-height:100vh}.panel{padding:12px 20px;gap:9px}h1{font-size:32px}#cats{gap:6px}#cats button{padding:6px 11px;font-size:15px}#go{min-height:52px}}
+</style>
+<main id="menu">
+<svg viewBox="0 0 400 300" role="img" aria-label="Alnında telefon tutan gülen bir yüz" preserveAspectRatio="xMidYMax slice">
+<circle cx="200" cy="190" r="190" fill="#f0554a"/>
+<path d="M70 300C40 130 95 40 205 38s170 95 128 262z" fill="#3a1118"/>
+<path d="M98 300V170c0-70 45-105 102-105s102 35 102 105v130z" fill="#f6b98f"/>
+<path d="M262 90c28 20 40 46 40 80v130h-34c12-60 14-140-6-210z" fill="#e39a70"/>
+<ellipse cx="96" cy="214" rx="17" ry="25" fill="#f6b98f"/><ellipse cx="304" cy="214" rx="17" ry="25" fill="#e39a70"/>
+<path d="M126 176q24-16 46-3M228 173q24-13 46 3" stroke="#3a1118" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="150" cy="206" rx="21" ry="23" fill="#fff"/><ellipse cx="250" cy="206" rx="21" ry="23" fill="#fff"/>
+<circle cx="153" cy="195" r="11" fill="#2b0a10"/><circle cx="247" cy="195" r="11" fill="#2b0a10"/>
+<circle cx="157" cy="191" r="4" fill="#fff"/><circle cx="251" cy="191" r="4" fill="#fff"/>
+<path d="M200 208q-13 26 3 29" stroke="#c97b52" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M150 252q50 16 100 0-8 42-50 42t-50-42z" fill="#7d1220"/><path d="M158 254q42 12 84 0l-4 12q-38 9-76 0z" fill="#fff"/>
+<circle cx="122" cy="246" r="14" fill="#ee8a6c"/><circle cx="279" cy="246" r="14" fill="#d97a58"/>
+<path d="M84 74h240v98H84z" fill="#00000030"/>
+<rect x="76" y="58" width="248" height="106" rx="16" fill="#2b0a10"/><rect x="86" y="67" width="228" height="88" rx="8" fill="#ffd23f"/><path d="M240 67h66q8 0 8 8v72q0 8-8 8h-106z" fill="#ffdf75"/>
+<text x="200" y="128" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="46" fill="#2b0a10">Kimim?</text>
+<path d="M22 300C20 230 34 180 62 150l24-34q12-6 16 6t-8 26l-4 30q-6 60-14 122z" fill="#f6b98f"/>
+<path d="M378 300c2-70-12-120-40-150l-24-34q-12-6-16 6t8 26l4 30q6 60 14 122z" fill="#e39a70"/>
+</svg>
+<div class="panel">
+<h1>Ben kimim?</h1>
+<p class="how"><span><b>Aşağı eğ:</b> doğru</span><span><b>Yukarı kaldır:</b> pas</span></p>
+<div id="cats" role="group" aria-label="Kategoriler"></div>
+<button id="go">Başlat</button>
+<div class="note" id="note" hidden><span id="noteText"></span></div>
+<div class="sync"><span id="sync"></span><button id="full" hidden>Tam ekran</button></div>
+</div>
+</main>
+<style>
+#play{position:fixed;inset:0;background:var(--play);color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#play.ok{background:var(--ok);color:#fff}#play.pas{background:var(--pas);color:#fff}#play.end{background:var(--ink);color:#fff}
+#stage{position:absolute;left:50%;top:50%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:16px max(28px,4%,env(safe-area-inset-top),env(safe-area-inset-left),env(safe-area-inset-right),env(safe-area-inset-bottom))}
+#box{display:grid;place-items:center;overflow:hidden;text-align:center}
+#word{font-weight:900;line-height:1.2;max-width:100%}
+#hint{text-align:center;font-weight:700;font-size:18px;min-height:27px}
+#taps{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}#taps button{background:none;border-radius:0}
+#quit{position:absolute;z-index:2;top:8px;right:max(8px,env(safe-area-inset-top),env(safe-area-inset-right));background:transparent;color:inherit;font-size:14px;opacity:.75}
+</style>
+<section id="play" hidden><div id="stage"><div id="box"><div id="word" aria-live="assertive"></div></div>
+<div><p id="hint"></p><div id="taps" hidden><button id="bPas" aria-label="Pas"></button><button id="bOk" aria-label="Doğru"></button></div></div>
+<button id="quit">Bitir</button></div></section>
+<style>
+#res{max-width:640px;margin:auto;padding:calc(32px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:grid;gap:20px}
+#score{font-size:clamp(88px,30vw,150px);font-weight:900;line-height:.9;color:var(--card)}
+#res h2{font-size:32px;font-weight:900;line-height:1.05}
+#log{list-style:none;margin:0;padding:0}
+#log li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff40;font-size:18px;font-weight:700}
+#log .p{font-weight:500;color:#ffd5cd}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row button{min-height:56px}#again{background:var(--card);font-weight:900}
+</style>
+<section id="res" hidden><div><div id="score"></div><h2 id="sum"></h2></div><div class="row"><button id="again">Tekrar oyna</button><button id="back">Kategoriler</button></div><ul id="log"></ul></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js" async></script>
+<script src="kelimeler.js"></script>
+<script>
+{
+const words=Object.entries(window.KELIMELER);
+
+const $=i=>document.getElementById(i);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const show=id=>{for(const s of ['menu','play','res'])$(s).hidden=s!==id;scrollTo(0,0)};
+let sel=new Set(get('bk-sel',[])),seen=new Set();
+
+/* Kategoriler */
+function drawCats(){
+  for(const n of [...sel])if(!words.some(w=>w[0]===n))sel.delete(n);
+  $('cats').replaceChildren(...['Karışık',...words.map(w=>w[0])].map((n,i)=>{
+    const b=document.createElement('button');b.textContent=n;
+    b.setAttribute('aria-pressed',i?sel.has(n):!sel.size);
+    b.onclick=()=>{i?(sel.has(n)?sel.delete(n):sel.add(n)):sel.clear();put('bk-sel',[...sel]);drawCats()};
+    return b}));
+}
+$('sync').textContent=words.reduce((a,c)=>a+c[1].length,0)+' kelime';
+drawCats();
+
+/* Eğme sensörü. up = telefonun koordinatlarında yukarı yönü */
+let tilt=false,armed=false,side=1,round=null;
+function noTilt(){
+  $('noteText').textContent='Eğme sensörü algılanmadı. Ekranın sağına dokununca doğru, soluna dokununca pas olur. Sensör için sayfayı yenileyip hareket iznini onaylayın.';
+  $('note').hidden=false;
+}
+addEventListener('deviceorientation',e=>{
+  if(e.beta==null||e.gamma==null)return;
+  const r=Math.PI/180,z=Math.cos(e.beta*r)*Math.cos(e.gamma*r),x=-Math.cos(e.beta*r)*Math.sin(e.gamma*r);
+  if(!tilt){tilt=true;$('note').hidden=true;$('taps').hidden=true;layout()}
+  if(Math.abs(x)>.6&&Math.sign(x)!==side){side=Math.sign(x);layout()}
+  if(Math.abs(z)<.35){armed=true;if(round?.wait)next()}
+  else if(armed&&Math.abs(z)>.6&&round?.on){armed=false;answer(z<0,true)}
+});
+/* Ses ve ekranı açık tutma */
+let ac,ns,lock;const wl=navigator.wakeLock;
+function beep(...f){if(!ac)return;f.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=q;o.type='triangle';g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}
+function awake(){
+  wl?.request('screen').then(l=>lock=l).catch(()=>{});
+  try{ if(!ns&&window.NoSleep){delete Navigator.prototype.wakeLock;ns=new NoSleep()} ns?.enable()?.catch?.(()=>{}) }catch{}
+}
+function asleep(){lock?.release().catch(()=>{});lock=null;try{ns?.disable()}catch{}}
+
+/* Yerleşim: telefon yan tutulunca yazı da yan durur */
+function layout(){
+  const w=innerWidth,h=innerHeight,s=$('stage').style,turn=h>w;
+  s.width=(turn?h:w)+'px';s.height=(turn?w:h)+'px';
+  s.transform='translate(-50%,-50%)'+(turn?` rotate(${90*side}deg)`:'');fit();
+}
+function fit(){
+  const b=$('box'),w=$('word');let n=Math.min(b.clientHeight*.62,190);
+  for(;n>20;n-=4){w.style.fontSize=n+'px';if(w.scrollWidth<=b.clientWidth&&w.offsetWidth<=b.clientWidth&&w.offsetHeight<=b.clientHeight)break}
+}
+addEventListener('resize',layout);
+document.fonts?.ready.then(()=>{if(!$('play').hidden)fit()});
+function put2(t,cls='',hint=''){$('play').className=cls;$('word').textContent=t;$('hint').textContent=hint;fit()}
+
+/* Tur */
+function pick(){
+  const all=[...new Set(words.filter(w=>!sel.size||sel.has(w[0])).flatMap(w=>w[1]))];
+  let pool=all.filter(w=>!seen.has(w));
+  if(!pool.length){all.forEach(w=>seen.delete(w));pool=all.filter(w=>w!==round.word)}
+  if(!pool.length)pool=all;
+  const w=pool[Math.random()*pool.length|0];seen.add(w);return w;
+}
+const root=document.documentElement,fs=root.requestFullscreen||root.webkitRequestFullscreen;
+const isFull=()=>document.fullscreenElement||document.webkitFullscreenElement;
+async function full(land){
+  if(!isFull())try{await fs?.call(root,{navigationUI:'hide'})}catch{}
+  if(land)try{await screen.orientation.lock('landscape')}catch{}
+}
+if(fs&&(document.fullscreenEnabled||document.webkitFullscreenEnabled))$('full').hidden=false;
+$('full').onclick=()=>isFull()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):full();
+if(navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches)$('full').hidden=true;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&round)wl?.request('screen').then(l=>lock=l).catch(()=>{})});
+for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{$('full').textContent=isFull()?'Tam ekrandan çık':'Tam ekran';layout()});
+async function start(){
+  try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+  awake();
+  full(true);
+  for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])
+    if(E?.requestPermission)try{await E.requestPermission()}catch{}
+  if(round)return;
+  const r=round={log:[],timers:[],on:false,word:''};
+  $('taps').hidden=true;$('quit').textContent='Bitir';show('play');layout();
+  let n=5;const tick=()=>{
+    if(round!==r)return;
+    if(n){put2(n,'',tilt||n>3?'Telefonu yan çevirip alnınıza koyun':'Sağa dokun: doğru. Sola dokun: pas');beep(440);if(n===3&&!tilt){$('taps').hidden=false;noTilt();fit()}n--;r.timers.push(setTimeout(tick,1000))}
+    else{beep(880);r.timers.push(setTimeout(finish,(150+Math.random()*30)*1000));next()}
+  };tick();
+}
+function next(){const r=round;r.wait=false;r.word=pick();r.on=true;put2(r.word)}
+function answer(ok,byTilt){
+  const r=round;if(!r?.on)return;r.on=false;r.log.push([r.word,ok]);
+  put2(r.word,ok?'ok':'pas');ok?beep(660,990):beep(300);try{navigator.vibrate?.(ok?80:[40,60,40])}catch{}
+  r.timers.push(setTimeout(()=>{if(round!==r)return;if(!byTilt||armed)next();else r.wait=true},700));
+}
+function stop(){round.timers.forEach(clearTimeout);round.on=round.wait=false;asleep()}
+function finish(){
+  const r=round;stop();put2('Süre bitti!','end');$('taps').hidden=true;beep(880,660,440,330);try{navigator.vibrate?.([300,100,300])}catch{}
+  setTimeout(()=>results(r),1800);
+}
+function results(r){
+  if(round!==r)return;round=null;try{screen.orientation.unlock()}catch{}
+  const ok=r.log.filter(l=>l[1]).length;
+  $('score').textContent=ok;$('sum').textContent='doğru, '+(r.log.length-ok)+' pas';
+  $('log').replaceChildren(...r.log.map(([w,k])=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=w;b.textContent=k?'Doğru':'Pas';if(!k)li.className='p';li.append(a,b);return li}));
+  show('res');
+}
+$('go').onclick=$('again').onclick=start;
+$('back').onclick=()=>show('menu');
+$('bOk').onclick=()=>answer(true);$('bPas').onclick=()=>answer(false);
+let q;$('quit').onclick=()=>{
+  if($('quit').textContent==='Bitir'){$('quit').textContent='Emin misiniz?';clearTimeout(q);q=setTimeout(()=>$('quit').textContent='Bitir',2500);return}
+  clearTimeout(q);if(round){const r=round;stop();results(r)}
+};
+addEventListener('keydown',e=>{if(round?.on&&!tilt){if(e.key==='ArrowDown')answer(true);if(e.key==='ArrowUp')answer(false)}});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script></body></html>
