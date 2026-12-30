@@ -33,7 +33,17 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 #cats button[aria-pressed=true]{background:var(--pale);color:var(--ink);font-weight:700}
 #time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--deep);border-radius:14px;padding:4px}
 #time button{background:none;color:#fff;font-weight:500;padding:6px 4px;border-radius:10px}#time button[aria-pressed=true]{background:var(--pale);color:var(--ink);font-weight:700}
-#go{background:var(--card);font-size:24px;font-weight:900;min-height:64px;border-radius:16px;position:sticky;bottom:12px}
+#ppl{display:grid;gap:8px}#ppl h2{font-size:18px;font-weight:900}
+#chips{display:flex;flex-wrap:wrap;gap:8px}#chips:empty{display:none}
+.chip{display:flex;max-width:100%;background:var(--deep);border-radius:12px;overflow:hidden}
+.chip button{background:none;color:#fff;border-radius:0;font-weight:500;padding:8px 4px 8px 14px;overflow-wrap:anywhere;text-align:start}
+.chip button+button{padding:8px 13px;opacity:.8;flex:none}.chip b{color:var(--card);margin-inline-start:6px}
+.chip.now{background:var(--pale)}.chip.now button{color:var(--ink);font-weight:700}.chip.now b{color:var(--deep)}
+#add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#name{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink)}#name:focus-visible{outline:3px solid var(--card)}
+#pmsg{font-size:14px}#pmsg:empty{display:none}
+#reset{justify-self:start;background:none;color:#fff;text-decoration:underline;font-size:14px;padding:6px 0}
+#go{overflow-wrap:anywhere;background:var(--card);font-size:24px;font-weight:900;min-height:64px;border-radius:16px;position:sticky;bottom:12px}
 .note{background:var(--deep);border-radius:12px;padding:12px 14px;font-size:15px;display:grid;gap:10px;justify-items:start}
 .sync{display:flex;align-items:center;gap:12px;font-size:14px}
 .sync span{flex:1}.sync button{background:none;color:#fff;text-decoration:underline;font-size:14px;padding:10px 0}
@@ -65,6 +75,9 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 <p class="how"><span><b>Aşağı eğ:</b> doğru</span><span><b>Yukarı kaldır:</b> pas</span></p>
 <div id="cats" role="group" aria-label="Kategoriler"></div>
 <div id="time" role="group" aria-label="Oyun süresi"></div>
+<section id="ppl"><h2>Oyuncular</h2><div id="chips"></div>
+<form id="add"><input id="name" maxlength="16" autocomplete="off" enterkeyhint="done" aria-label="Oyuncu adı" placeholder="Oyuncu adı"><button>Ekle</button></form>
+<p id="pmsg" role="status"></p><button id="reset" hidden>Puanları sıfırla</button></section>
 <button id="go">Başlat</button>
 <div class="note" id="note" hidden><span id="noteText"></span></div>
 <div class="sync"><span id="sync"></span><button id="full" hidden>Tam ekran</button></div>
@@ -87,12 +100,17 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 #res{max-width:640px;margin:auto;padding:calc(32px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));display:grid;gap:20px}
 #score{font-size:clamp(88px,30vw,150px);font-weight:900;line-height:.9;color:var(--card)}
 #res h2{font-size:32px;font-weight:900;line-height:1.05}
+#board{list-style:none;margin:0;padding:0;display:grid;gap:6px}#board:empty,#log:empty{display:none}
+#board li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto auto;gap:12px;align-items:baseline;background:var(--deep);border-radius:12px;padding:12px 16px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+#board small{font-size:14px;font-weight:500}#board b{font-size:24px;font-weight:900;line-height:1}
+#board .top{background:var(--card);color:var(--ink)}
+#res h3{margin:0 0 8px;font-size:20px;font-weight:900}#end{background:var(--deep);color:#fff}
 #log{list-style:none;margin:0;padding:0}
 #log li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff40;font-size:18px;font-weight:700}
 #log .p{font-weight:500;color:#ffd5cd}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row button{min-height:56px}#again{background:var(--card);font-weight:900}
 </style>
-<section id="res" hidden><div><div id="score"></div><h2 id="sum"></h2></div><div class="row"><button id="again">Tekrar oyna</button><button id="back">Kategoriler</button></div><ul id="log"></ul></section>
+<section id="res" hidden><div><div id="score"></div><h2 id="sum"></h2></div><div class="row"><button id="again">Tekrar oyna</button><button id="back">Menü</button></div><div id="table"><h3>Puan tablosu</h3><ol id="board"></ol></div><button id="end">Oyunu bitir</button><ul id="log"></ul></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js" async></script>
 <script src="kelimeler.js"></script>
@@ -127,6 +145,38 @@ function drawCats(){
 }
 $('sync').textContent=words.reduce((a,c)=>a+c[1].length,0)+' kelime';
 drawCats();
+
+/* Oyuncular: yalnızca bu telefonda saklanır. n: ad, p: puan, t: oynadığı tur */
+let P=get('bk-players',[]),turn=get('bk-turn',0),fin=false;
+const savePl=()=>{if(!P[turn])turn=0;put('bk-players',P);put('bk-turn',turn);drawPl()};
+// İki kez dokununca çalışan düğme
+function twice(b,ask,fn){let on=false,o=b.textContent;b.onclick=()=>{if(on){on=false;b.textContent=o;return fn()}on=true;b.textContent=ask;setTimeout(()=>{if(on){on=false;b.textContent=o}},2500)}}
+function drawPl(){
+  $('chips').replaceChildren(...P.map((p,i)=>{
+    const c=document.createElement('span'),a=document.createElement('button'),x=document.createElement('button');
+    c.className='chip'+(i===turn?' now':'');a.textContent=p.n;a.setAttribute('aria-pressed',i===turn);
+    if(p.t){const b=document.createElement('b');b.textContent=p.p;a.append(b)}
+    a.onclick=()=>{turn=i;savePl()};x.textContent='×';x.setAttribute('aria-label',p.n+' oyuncusunu sil');
+    const del=()=>{P.splice(i,1);if(i<turn)turn--;savePl()};
+    p.t?twice(x,'Sil?',del):x.onclick=del;c.append(a,x);return c}));
+  $('go').textContent=P.length?'Başlat: '+P[turn].n:'Başlat';
+  $('reset').hidden=!P.some(p=>p.t);
+  $('pmsg').textContent=P.length>1?'Sıra eklediğiniz düzende döner. Sırayı değiştirmek için bir ada dokunun.':'';
+}
+function resetPl(){P.forEach(p=>p.p=p.t=0);turn=0;savePl()}
+twice($('reset'),'Sıfırlamak için tekrar dokunun',resetPl);
+$('add').onsubmit=e=>{
+  e.preventDefault();const n=$('name').value.trim().replace(/\s+/g,' ');if(!n)return;
+  if(P.some(p=>p.n.toLocaleLowerCase('tr')===n.toLocaleLowerCase('tr'))){$('pmsg').textContent='Bu isim zaten var, farklı bir ad yazın.';return}
+  P.push({n,p:0,t:0});$('name').value='';savePl();$('name').focus();
+};
+if(!P[turn])turn=0;drawPl();
+function drawBoard(){
+  $('board').replaceChildren(...[...P].sort((a,b)=>b.p-a.p).map(p=>{
+    const li=document.createElement('li'),k=1+P.filter(o=>o.p>p.p).length;if(k===1&&p.p)li.className='top';
+    for(const [t,v] of [['span',k+'.'],['span',p.n],['small',p.t+' tur'],['b',p.p]]){const e=document.createElement(t);e.textContent=v;li.append(e)}
+    return li}));
+}
 
 /* Eğme sensörü. up = telefonun koordinatlarında yukarı yönü */
 let tilt=false,armed=false,side=1,round=null;
@@ -197,11 +247,11 @@ async function start(){
   for(const E of [window.DeviceMotionEvent,window.DeviceOrientationEvent])
     if(E?.requestPermission)try{await E.requestPermission()}catch{}
   if(round)return;
-  const r=round={log:[],timers:[],on:false,word:''};
+  const r=round={log:[],timers:[],on:false,word:'',who:P[turn]};
   $('taps').hidden=true;$('quit').textContent='Bitir';show('play');layout();
   let n=5;const tick=()=>{
     if(round!==r)return;
-    if(n){put2(n,'',tilt||n>3?'Telefonu yan çevirip alnınıza koyun':'Sağa dokun: doğru. Sola dokun: pas');beep(440);if(n===3&&!tilt){$('taps').hidden=false;noTilt();fit()}n--;r.timers.push(setTimeout(tick,1000))}
+    if(n){put2(n,'',tilt||n>3?(r.who?r.who.n+', telefonu':'Telefonu')+' yan çevirip alnınıza koyun':'Sağa dokun: doğru. Sola dokun: pas');beep(440);if(n===3&&!tilt){$('taps').hidden=false;noTilt();fit()}n--;r.timers.push(setTimeout(tick,1000))}
     else{beep(880);r.timers.push(setTimeout(finish,(TIMES[dur][1]+Math.random()*(TIMES[dur][2]-TIMES[dur][1]))*1000));next()}
   };tick();
 }
@@ -218,12 +268,22 @@ function finish(){
 }
 function results(r){
   if(round!==r)return;round=null;try{screen.orientation.unlock()}catch{}
-  const ok=r.log.filter(l=>l[1]).length;
-  $('score').textContent=ok;$('sum').textContent='doğru, '+(r.log.length-ok)+' pas';
+  const ok=r.log.filter(l=>l[1]).length,w=r.who;fin=false;
+  // Hiç kelime oynanmadan bitirilen tur sayılmaz, sıra aynı oyuncuda kalır.
+  if(w&&r.log.length){w.p+=ok;w.t++;turn=(P.indexOf(w)+1)%P.length;savePl()}
+  $('score').hidden=false;$('score').textContent=ok;$('sum').textContent=(w?w.n+': ':'')+ok+' doğru, '+(r.log.length-ok)+' pas';
+  $('table').hidden=$('end').hidden=!P.length;drawBoard();
+  $('again').textContent=P.length?'Sıradaki: '+P[turn].n:'Tekrar oyna';
   $('log').replaceChildren(...r.log.map(([w,k])=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=w;b.textContent=k?'Doğru':'Pas';if(!k)li.className='p';li.append(a,b);return li}));
   show('res');
 }
-$('go').onclick=$('again').onclick=start;
+$('end').onclick=()=>{
+  fin=true;const m=Math.max(...P.map(p=>p.p)),t=P.filter(p=>p.p===m).map(p=>p.n);
+  $('score').hidden=true;$('end').hidden=true;$('log').replaceChildren();
+  $('sum').textContent=!m?'Kimse puan alamadı':t.length>1?'Berabere: '+t.join(', '):'Kazanan: '+t[0];
+  $('again').textContent='Yeni oyun';scrollTo(0,0);beep(523,659,784,1047);
+};
+$('go').onclick=start;$('again').onclick=()=>{if(fin){fin=false;resetPl();show('menu')}else start()};
 $('back').onclick=()=>show('menu');
 $('bOk').onclick=()=>answer(true);$('bPas').onclick=()=>answer(false);
 let q;$('quit').onclick=()=>{
