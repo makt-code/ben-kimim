@@ -23,7 +23,7 @@ h1,h2,p{margin:0}[hidden]{display:none!important}
 <style>
 #menu,#res{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 #menu{min-height:100%;max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
-#menu>svg{display:block;width:100%;max-height:44vh}
+#menu>svg{display:block;width:100%;max-height:30vh}
 .panel{padding:18px 20px 28px;display:grid;gap:16px;align-content:center}
 h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 .how{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px}
@@ -31,7 +31,9 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 #cats{display:flex;flex-wrap:wrap;gap:8px}
 #cats button{background:var(--deep);color:#fff;font-weight:500;padding:8px 14px}
 #cats button[aria-pressed=true]{background:var(--pale);color:var(--ink);font-weight:700}
-#go{background:var(--card);font-size:24px;font-weight:900;min-height:64px;border-radius:16px}
+#time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--deep);border-radius:14px;padding:4px}
+#time button{background:none;color:#fff;font-weight:500;padding:6px 4px;border-radius:10px}#time button[aria-pressed=true]{background:var(--pale);color:var(--ink);font-weight:700}
+#go{background:var(--card);font-size:24px;font-weight:900;min-height:64px;border-radius:16px;position:sticky;bottom:12px}
 .note{background:var(--deep);border-radius:12px;padding:12px 14px;font-size:15px;display:grid;gap:10px;justify-items:start}
 .sync{display:flex;align-items:center;gap:12px;font-size:14px}
 .sync span{flex:1}.sync button{background:none;color:#fff;text-decoration:underline;font-size:14px;padding:10px 0}
@@ -39,7 +41,7 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 @media(orientation:landscape) and (max-height:520px){#menu{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:end;align-content:center}#menu>svg{max-height:100vh}.panel{padding:12px 20px;gap:9px}h1{font-size:32px}#cats{gap:6px}#cats button{padding:6px 11px;font-size:15px}#go{min-height:52px}}
 </style>
 <main id="menu">
-<svg viewBox="0 0 400 300" role="img" aria-label="Alnında telefon tutan gülen bir yüz" preserveAspectRatio="xMidYMax slice">
+<svg viewBox="0 0 400 300" role="img" aria-label="Alnında telefon tutan gülen bir yüz" preserveAspectRatio="xMidYMax meet">
 <circle cx="200" cy="190" r="190" fill="#f0554a"/>
 <path d="M70 300C40 130 95 40 205 38s170 95 128 262z" fill="#3a1118"/>
 <path d="M98 300V170c0-70 45-105 102-105s102 35 102 105v130z" fill="#f6b98f"/>
@@ -62,6 +64,7 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 <h1>Ben kimim?</h1>
 <p class="how"><span><b>Aşağı eğ:</b> doğru</span><span><b>Yukarı kaldır:</b> pas</span></p>
 <div id="cats" role="group" aria-label="Kategoriler"></div>
+<div id="time" role="group" aria-label="Oyun süresi"></div>
 <button id="go">Başlat</button>
 <div class="note" id="note" hidden><span id="noteText"></span></div>
 <div class="sync"><span id="sync"></span><button id="full" hidden>Tam ekran</button></div>
@@ -104,9 +107,19 @@ const show=id=>{for(const s of ['menu','play','res'])$(s).hidden=s!==id;scrollTo
 let sel=new Set(get('bk-sel',[])),seen=new Set();
 
 /* Kategoriler */
+// 'Karışık' ile başlayan başlık kategori olarak görünmez, yalnızca Karışık oyunda araya girer.
+const ozel=n=>n.startsWith('Karışık');
+const TIMES=[['1 dk',60,60],['2 dk',120,120],['3 dk',180,180],['Sürpriz',150,180]];
+let dur=get('bk-dur',3);if(!TIMES[dur])dur=3;
+function drawTime(){
+  $('time').replaceChildren(...TIMES.map((t,i)=>{const b=document.createElement('button');b.textContent=t[0];
+    b.setAttribute('aria-pressed',i===dur);if(i===3)b.setAttribute('aria-label','Sürpriz: 2,5 ile 3 dakika arası');
+    b.onclick=()=>{dur=i;put('bk-dur',i);drawTime()};return b}));
+}
+drawTime();
 function drawCats(){
-  for(const n of [...sel])if(!words.some(w=>w[0]===n))sel.delete(n);
-  $('cats').replaceChildren(...['Karışık',...words.map(w=>w[0])].map((n,i)=>{
+  for(const n of [...sel])if(ozel(n)||!words.some(w=>w[0]===n))sel.delete(n);
+  $('cats').replaceChildren(...['Karışık',...words.map(w=>w[0]).filter(n=>!ozel(n))].map((n,i)=>{
     const b=document.createElement('button');b.textContent=n;
     b.setAttribute('aria-pressed',i?sel.has(n):!sel.size);
     b.onclick=()=>{i?(sel.has(n)?sel.delete(n):sel.add(n)):sel.clear();put('bk-sel',[...sel]);drawCats()};
@@ -154,7 +167,13 @@ function put2(t,cls='',hint=''){$('play').className=cls;$('word').textContent=t;
 
 /* Tur */
 function pick(){
-  const all=[...new Set(words.filter(w=>!sel.size||sel.has(w[0])).flatMap(w=>w[1]))];
+  // Karışık oyunda her 3-4 kelimeden biri özel listeden gelir.
+  let sp=false;
+  if(!sel.size&&words.some(w=>ozel(w[0]))){
+    round.gap??=Math.random()*3|0;
+    if(round.gap<=0){sp=true;round.gap=2+(Math.random()*2|0)}else round.gap--;
+  }
+  const all=[...new Set(words.filter(w=>sp?ozel(w[0]):!ozel(w[0])&&(!sel.size||sel.has(w[0]))).flatMap(w=>w[1]))];
   let pool=all.filter(w=>!seen.has(w));
   if(!pool.length){all.forEach(w=>seen.delete(w));pool=all.filter(w=>w!==round.word)}
   if(!pool.length)pool=all;
@@ -183,7 +202,7 @@ async function start(){
   let n=5;const tick=()=>{
     if(round!==r)return;
     if(n){put2(n,'',tilt||n>3?'Telefonu yan çevirip alnınıza koyun':'Sağa dokun: doğru. Sola dokun: pas');beep(440);if(n===3&&!tilt){$('taps').hidden=false;noTilt();fit()}n--;r.timers.push(setTimeout(tick,1000))}
-    else{beep(880);r.timers.push(setTimeout(finish,(150+Math.random()*30)*1000));next()}
+    else{beep(880);r.timers.push(setTimeout(finish,(TIMES[dur][1]+Math.random()*(TIMES[dur][2]-TIMES[dur][1]))*1000));next()}
   };tick();
 }
 function next(){const r=round;r.wait=false;r.word=pick();r.on=true;put2(r.word)}
