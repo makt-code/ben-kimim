@@ -4,6 +4,6 @@ Telefonu alnına koyarak oynanan kelime tahmin oyunu.
 
 - Aşağı eğ: doğru. Yukarı kaldır: pas.
 - Süre başlangıçta seçilir (1, 2, 3 dakika veya sürpriz: 2,5-3 dakika) ve ekranda görünmez.
-- Karışık oyunda her 3-4 kelimeden biri "Karışık özel" listesinden gelir.
+- Karışık oyunda her 3-4 kelimeden biri özel listeden gelir. Özel liste `ozel.js` içinde şifrelidir ve oyunda kod girilince açılır.
 - Oyuncular sırayla oynar, her doğru 1 puandır. İsimler ve puanlar yalnızca oynanan telefonda saklanır.
 - Kelimeler `kelimeler.js` dosyasındadır.

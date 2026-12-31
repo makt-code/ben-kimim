@@ -1,0 +1,2 @@
+// Şifreli özel liste. Oyunda kod girilince açılır.
+window.OZEL={"s": "UWpjefZir3Qa3pE5JfLpWg==", "i": "obd0MjRTztBvRs7S", "d": "R2wVUXtAmqJie4EUl1L6ynXtsp4TTO3hVQsizvd0PRnYRfFA9IW8MpI8UxEC7ADNtcrNUNaWlki6RTU1TpKl5rQoPtsWTzvbyaGho7HgXMEI5J7phcai4QuJoB0xdI4eOexPzipODPnoAMhwnAy2UBCuO3DlCiTkw9qEFIFPCitY21RR5hFpvindPZR1UXmrAoQVRZL8UIgMS+9TPOlA6bjqrrl66wONUNfZ7L1tuNySDCY/UFKH3aFs2ftIe7JuDKx/WtVf8uU="};
