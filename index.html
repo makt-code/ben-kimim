@@ -236,14 +236,14 @@ function put2(t,cls='',hint=''){$('play').className=cls;$('word').textContent=t;
 
 /* Tur */
 function pick(){
-  // Karışık oyunda her 3-4 kelimeden biri özel listeden gelir.
+  // Karışık oyunda her 4-5 kelimeden biri özel listeden gelir, ilk 3 kelime hiçbir zaman özel olmaz.
   let sp=false;
   // Bir turda aynı özel kelime iki kez çıkmaz; hepsi çıktıysa normal kelimelerle sürer.
   const oz=sel.size?[]:words.filter(w=>ozel(w[0])).flatMap(w=>w[1]);
   if(oz.length&&!round.sp&&oz.every(w=>seen.has(w)))oz.forEach(w=>seen.delete(w));
   if(oz.some(w=>!seen.has(w))){
-    round.gap??=Math.random()*3|0;
-    if(round.gap<=0){sp=round.sp=true;round.gap=2+(Math.random()*2|0)}else round.gap--;
+    round.gap??=3+(Math.random()*2|0);
+    if(round.gap<=0){sp=round.sp=true;round.gap=3+(Math.random()*2|0)}else round.gap--;
   }
   const all=[...new Set(words.filter(w=>sp?ozel(w[0]):!ozel(w[0])&&(!sel.size||sel.has(w[0]))).flatMap(w=>w[1]))];
   let pool=all.filter(w=>!seen.has(w));
