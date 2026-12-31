@@ -1,2 +1,2 @@
 // Şifreli özel liste. Oyunda kod girilince açılır.
-window.OZEL={"s": "Tcdq4sCDTdnuLbCxut7yMA==", "i": "yw+ehNozzE0Lhlbo", "d": "tfGGA57UGZXgrlCbtnm2rRB9BYhNOtbXtj+KIDeNX9D3bHYE+tNgwRCzIkql9tV5MlwUtWEEIrmLJ0Yen+p9W9JC74VGvte3bEE9+cze+JId2/qDGcj/DKY/C0q5DhGLdxUhNEcrSLFKNDRB/+fNfTS220Z1NJJ0laoLIhw/tKbmpD2c2yPRgjBCa9lDP3i8sfMIfLpxLOjQPDJz5aoqKZtRQC7n2HWfKUu8QlUztaWfnJvlR9a0VlYyHza5y4tg+HnLPxTPvys="};
+window.OZEL={"s": "O6u3CcvcoOix2fVOxYtzug==", "i": "wwXjL5AKsjwvdTmR", "d": "GWQMqjN0LgYD+PLWqrqBviHFCtgHEjtOkyo5hKFSvF9ZoN2Csl2UAgNFtlyFE1T3RMN17tCklSRh78JzT9I3Aw0L8OwZEDiB8YmMBkNa+tYjC06fPpTn/QuRKIEkNRL3UGZjxgPAgRXJN1014GzrsD51dr/t/MqkQUENRXdpB2AEdBWwlacFsnD+PH2J+72Ka/BU9A1jl2TYoqhA/RNl5MZzYZ5XywD8T0Ld1iP4nFU+WR2MWRjByXr1jbuQAA0rnMl51FynU8M="};
