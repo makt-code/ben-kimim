@@ -1,2 +1,2 @@
-// Şifreli özel liste. Oyunda kod girilince açılır.
-window.OZEL={"s": "O6u3CcvcoOix2fVOxYtzug==", "i": "wwXjL5AKsjwvdTmR", "d": "GWQMqjN0LgYD+PLWqrqBviHFCtgHEjtOkyo5hKFSvF9ZoN2Csl2UAgNFtlyFE1T3RMN17tCklSRh78JzT9I3Aw0L8OwZEDiB8YmMBkNa+tYjC06fPpTn/QuRKIEkNRL3UGZjxgPAgRXJN1014GzrsD51dr/t/MqkQUENRXdpB2AEdBWwlacFsnD+PH2J+72Ka/BU9A1jl2TYoqhA/RNl5MZzYZ5XywD8T0Ld1iP4nFU+WR2MWRjByXr1jbuQAA0rnMl51FynU8M="};
+// Karışık oyunda araya giren özel liste (düz metin değil, base64).
+window.OZEL="WyJZdXN1ZuKAmXVuIEtha2FzxLEiLCAiU2ltZ2XigJluaW4gw4dpxZ9pIiwgIlNlbGlu4oCZaW4gVXlrdXN1IiwgIk11cmF04oCZxLFuIFNhw6fEsSIsICJLYWFu4oCZxLFuIE1lbWUgVWN1IiwgIlBvbm55IiwgIkFscGVyIEJleeKAmWluIFRhxZ/Fn8WfYWtsYXLEsSIsICJOZWNhdGkgRGluw6figJlpbiDDh2FudGFzxLEiXQ==";

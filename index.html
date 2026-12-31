@@ -39,8 +39,8 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 .chip button{background:none;color:#fff;border-radius:0;font-weight:500;padding:8px 4px 8px 14px;overflow-wrap:anywhere;text-align:start}
 .chip button+button{padding:8px 13px;opacity:.8;flex:none}.chip b{color:var(--card);margin-inline-start:6px}
 .chip.now{background:var(--pale)}.chip.now button{color:var(--ink);font-weight:700}.chip.now b{color:var(--deep)}
-#kmsg{font-size:14px}#kmsg:empty{display:none}#add,#kform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-#name,#kod{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink)}#name:focus-visible,#kod:focus-visible{outline:3px solid var(--card)}
+#kmsg{font-size:14px}#kmsg:empty{display:none}#add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#name{font:500 16px Rubik,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:#fff;color:var(--ink)}#name:focus-visible{outline:3px solid var(--card)}
 #pmsg{font-size:14px}#pmsg:empty{display:none}
 #reset{justify-self:start;background:none;color:#fff;text-decoration:underline;font-size:14px;padding:6px 0}
 #go{overflow-wrap:anywhere;background:var(--card);font-size:24px;font-weight:900;min-height:64px;border-radius:16px;position:sticky;bottom:12px}
@@ -78,7 +78,7 @@ h1{font-size:clamp(40px,11vw,52px);font-weight:900;line-height:1.05}
 <section id="ppl"><h2>Oyuncular</h2><div id="chips"></div>
 <form id="add"><input id="name" maxlength="16" autocomplete="off" enterkeyhint="done" aria-label="Oyuncu adı" placeholder="Oyuncu adı"><button>Ekle</button></form>
 <p id="pmsg" role="status"></p><button id="reset" hidden>Puanları sıfırla</button></section>
-<form id="kform"><input id="kod" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Özel kelime kodu" placeholder="Özel kelime kodu"><button>Aç</button></form><p id="kmsg" role="status"></p>
+<p id="kmsg" role="status"></p>
 <button id="go">Başlat</button>
 <div class="note" id="note" hidden><span id="noteText"></span></div>
 <div class="sync"><span id="sync"></span><button id="full" hidden>Tam ekran</button></div>
@@ -179,32 +179,13 @@ function drawBoard(){
     return li}));
 }
 
-/* Özel liste: kodla açılır, kod bu telefonda saklanır */
-async function ac_ozel(kod,sessiz){
-  kod=kod.toLowerCase().replace(/[^a-z0-9]/g,'');if(!kod)return;
-  const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),O=window.OZEL;
-  $('kmsg').textContent=sessiz?'':'Kontrol ediliyor…';
-  try{
-    const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(kod),'PBKDF2',false,['deriveKey']);
-    const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(O.s),iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
-    const l=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(O.i)},a,u(O.d))));
-    if(!words.some(w=>ozel(w[0])))words.push(['Karışık özel',l]);
-    put('bk-kod',kod);$('kform').hidden=true;ozAcik=l.length;ozMsg();
-    // iPhone ana ekrana eklerken adresi kaydeder: kod adreste kalsın ki orada da açılsın.
-    history.replaceState(null,'','#kod-'+kod);if('standalone' in navigator)document.querySelector('link[rel=manifest]')?.remove();
-  }catch{$('kmsg').textContent='Kod açılmadı. Harfleri kontrol edip tekrar deneyin.'}
-}
-$('kform').onsubmit=e=>{e.preventDefault();ac_ozel($('kod').value)};
-let ozAcik=0;
-function ozMsg(){if(ozAcik)$('kmsg').textContent=sel.size?'Özel kelimeler açık ama yalnızca Karışık seçiliyken çıkar.':'Özel kelimeler açık: '+ozAcik+' kelime'}
-$('cats').addEventListener('click',ozMsg);
-function bag(){
-  const m=location.hash.match(/^#kod-(.+)/);
-  // Bağlantıyla gelindiyse Karışık seçili başlasın.
-  if(m&&!navigator.standalone){sel.clear();put('bk-sel',[]);drawCats()}
-  const k=m?m[1]:get('bk-kod','');if(k&&!ozAcik)ac_ozel(k,true);else ozMsg();
-}
-addEventListener('hashchange',bag);bag();
+/* Özel liste: Karışık oyunda kendiliğinden araya girer */
+const oz=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(window.OZEL),c=>c.charCodeAt(0))));
+words.push(['Karışık özel',oz]);
+// Eski kodlu bağlantılar da çalışsın; Karışık seçili başlar.
+if(location.hash.startsWith('#kod-')){history.replaceState(null,'',location.pathname);sel.clear();put('bk-sel',[]);drawCats()}
+function ozMsg(){$('kmsg').textContent=sel.size?'Komik özel kelimeler yalnızca Karışık seçiliyken çıkar.':'Karışık oyunda '+oz.length+' özel kelime var.'}
+$('cats').addEventListener('click',ozMsg);ozMsg();
 
 /* Eğme sensörü. up = telefonun koordinatlarında yukarı yönü */
 let tilt=false,armed=false,side=1,round=null;
